@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build & Run Java AegisCoreEngine",
+      "type": "shell",
+      "command": "javac -d java-engine/bin java-engine/src/com/ilvero/aegis/AegisCoreEngine.java && java -cp java-engine/bin com.ilvero.aegis.AegisCoreEngine",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

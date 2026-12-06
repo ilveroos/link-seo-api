@@ -1,6 +1,8 @@
 {
-  "name": "web-tools-api",
-  "version": "1.0.0",
+  "name": "ilvero-aegis-whitehat",
+  "version": "5.0.0",
+  "description": "Ilvero Aegis v5.0 - Security, Crypto, DNS/TLS, Social OSINT, Unstable Target Probes & Embeddable Site Connector",
+  "main": "api/crypto.js",
   "dependencies": {
     "cheerio": "^1.0.0"
   }

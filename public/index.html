@@ -1,423 +1,311 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ilvero WebPulse — SEO, Link Preview & Metadata API | Ilvero Studios</title>
-  <meta name="description" content="Ferramenta gratuita de diagnóstico SEO, Open Graph Preview e API de metadados desenvolvida pela Ilvero Studios." />
+  <title>Ilvero Aegis v5.0 — Security, Social OSINT & Site Connector</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
-      --bg-main: #06090f;
-      --bg-panel: #0d131f;
-      --bg-card: #121a2b;
-      --border: #1e2d4a;
-      --accent: #00f0ff;
-      --accent-green: #00ff88;
-      --text-main: #f1f5f9;
-      --text-muted: #8b9bb4;
+      --bg: #03050a;
+      --panel: rgba(10, 16, 30, 0.88);
+      --border: rgba(34, 211, 238, 0.22);
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-main);
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.06), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(0, 255, 136, 0.05), transparent 35%);
-      color: var(--text-main);
-      line-height: 1.6;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.13), transparent 40%),
+        var(--bg);
+      color: var(--text);
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1020px;
+    .wrap {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 24px 20px 64px;
     }
 
-    /* HEADER / BRANDING */
-    header {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 0.98rem;
     }
 
-    .brand img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 6px;
+    .brand span {
+      color: var(--cyan);
     }
 
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .brand-text span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 12px;
-    }
-
-    .btn-outline {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      background: transparent;
-      padding: 9px 16px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-
-    .btn-outline:hover {
-      background: rgba(0, 240, 255, 0.1);
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-    }
-
-    /* ESPAÇO DE ANÚNCIO TOPO */
-    .ad-slot {
-      margin: 20px 0;
-      min-height: 90px;
-      background: rgba(13, 19, 31, 0.6);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #475569;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-    }
-
-    /* HERO / SCANNER BOX */
-    .scanner-panel {
-      background: var(--bg-panel);
+    .btn,
+    select {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px 24px;
-      margin-top: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .scanner-panel h2 {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-    }
-
-    .scanner-panel p {
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      font-size: 0.95rem;
-    }
-
-    .input-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    input[type="url"] {
-      flex: 1;
-      min-width: 260px;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border 0.2s;
-    }
-
-    input[type="url"]:focus {
-      border-color: var(--accent);
-    }
-
-    .btn-scan {
-      background: linear-gradient(135deg, var(--accent), var(--accent-green));
-      color: #04070d;
-      font-weight: 700;
-      font-family: 'JetBrains Mono', monospace;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: transform 0.15s, box-shadow 0.2s;
-    }
-
-    .btn-scan:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
-    }
-
-    /* RESULTADOS GRID */
-    .results-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 24px;
-    }
-
-    @media (max-width: 768px) {
-      .results-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      padding: 9px 14px;
       border-radius: 10px;
-      padding: 20px;
-    }
-
-    .card-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
 
-    /* SOCIAL PREVIEW CARD */
-    .og-preview {
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .og-preview img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      background: #0f172a;
-      display: block;
-    }
-
-    .og-info {
-      padding: 14px;
-    }
-
-    .og-domain {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .og-title {
-      font-weight: 700;
-      font-size: 1rem;
-      margin: 4px 0;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      border: none;
       color: #fff;
+      font-weight: 700;
     }
 
-    .og-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .hero {
+      text-align: center;
+      max-width: 840px;
+      margin: 0 auto 22px;
     }
 
-    /* JSON OUTPUT */
-    pre {
-      background: #05080e;
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
       border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent-green);
-      overflow-x: auto;
-      max-height: 310px;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
 
-    /* BANNER PROMOCIONAL ILVERO STUDIOS */
-    .studio-cta {
-      margin-top: 36px;
-      background: linear-gradient(90deg, #0d1526 0%, #102438 100%);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      border-radius: 12px;
-      padding: 26px;
+    .row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .studio-cta h3 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-    }
-
-    .studio-cta p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 600px;
-    }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      flex-wrap: wrap;
       gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .input {
+      flex: 1;
+      min-width: 210px;
+      background: #020408;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+
+    pre {
+      background: #020307;
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      color: #a5f3fc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      max-height: 380px;
+      white-space: pre-wrap;
+    }
+
+    .ad-slot {
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <!-- Sua logo oficial vai aqui em public/logo.png -->
-        <img src="/logo.png" alt="Ilvero Studios Logo" onerror="this.style.display='none'" />
-        <div class="brand-text">
-          <h1>ILVERO WEBPULSE <span class="badge">v2.0 API</span></h1>
-          <span>Powered by Ilvero Studios</span>
-        </div>
-      </div>
-      <div class="nav-actions">
-        <!-- Substitua o # pelo link da sua API na RapidAPI assim que publicar -->
-        <a href="#api-docs" class="btn-outline">USAR VIA API (RAPIDAPI)</a>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">ILVERO <span>AEGIS v5.0</span> // SUITE</div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <select id="lang" onchange="applyI18n()">
+          <option value="pt">PT-BR</option>
+          <option value="en">EN-US</option>
+          <option value="es">ES-ES</option>
+        </select>
+        <button class="btn btn-primary" onclick="setTab('connect')">Conectar ao Meu Site</button>
       </div>
     </header>
 
-    <!-- ESPAÇO PARA SCRIPT DE ANÚNCIO (AdSense / Adsterra / Monetag) -->
-    <div class="ad-slot">
-      [ ESPAÇO PUBLICITÁRIO — COLE SEU SCRIPT DE ANÚNCIO AQUI ]
+    <section class="hero">
+      <h1 id="hTitle">Security, DNS/TLS, Social OSINT & Site Bridge</h1>
+      <p id="hSub">Auditoria de headers/SPF/DMARC, sondagem de alvos instáveis, verificação pública de redes sociais,
+        criptografia avançada e conexão pré-pronta para seu site.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="btn btn-primary" onclick="setTab('probe')">DNS & Instability Probe</button>
+      <button class="btn" onclick="setTab('social')">Social OSINT</button>
+      <button class="btn" onclick="setTab('crypto')">Crypto & Ed25519</button>
+      <button class="btn" onclick="setTab('copilot')">AI Copilot</button>
+      <button class="btn" onclick="setTab('connect')">Site Connector</button>
     </div>
 
-    <section class="scanner-panel">
-      <h2>Diagnóstico de SEO, Open Graph & Telemetria Web</h2>
-      <p>Inspecione metadados, valide como seus links aparecem nas redes sociais e integre nossa REST API em seus projetos.</p>
-      
-      <div class="input-group">
-        <input id="urlInput" type="url" placeholder="https://github.com" value="https://github.com" />
-        <button class="btn-scan" onclick="executarScan()">INICIAR SCAN</button>
-      </div>
+    <div class="ad-slot">[ ILVERO STUDIOS — AD / TRAFFIC MONETIZATION SLOT ]</div>
 
-      <div class="results-grid">
-        <div class="card">
-          <div class="card-title">
-            <span>Social Card Preview</span>
-            <span id="seoBadge">SCORE: --/100</span>
-          </div>
-          <div class="og-preview">
-            <img id="ogImg" src="https://via.placeholder.com/600x300/0d131f/00f0ff?text=ILVERO+WEBPULSE+PREVIEW" alt="Preview" />
-            <div class="og-info">
-              <div class="og-domain" id="ogDomain">AGUARDANDO URL...</div>
-              <div class="og-title" id="ogTitle">Título da página aparecerá aqui</div>
-              <div class="og-desc" id="ogDesc">A descrição Open Graph / Meta Description extraída será exibida nesta área.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" id="api-docs">
-          <div class="card-title">
-            <span>JSON Response (API Output)</span>
-            <span id="latencyBadge">-- ms</span>
-          </div>
-          <pre id="jsonOutput">{
-  "provider": "Ilvero Studios",
-  "status": "ready",
-  "endpoint": "GET /api/metadata?url=https://exemplo.com"
-}</pre>
-        </div>
+    <section class="panel" id="tab-probe">
+      <div class="row">
+        <input id="probeDomain" class="input" value="github.com" placeholder="dominio.com (ex: github.com)" />
+        <button class="btn btn-primary" onclick="runProbe()">Executar Sonda DNS & HTTP</button>
       </div>
+      <pre id="out-probe">{ "status": "Ready — DNS, SPF/DMARC & Instability Probe" }</pre>
     </section>
 
-    <!-- BANNER DE VENDA DA MARCA ILVERO STUDIOS -->
-    <section class="studio-cta">
-      <div>
-        <h3>Desenvolvido por <span style="color: var(--accent);">Ilvero Studios</span></h3>
-        <p>Precisa de um sistema sob medida, automação, API escalável ou aplicativo de alta performance? Criamos soluções digitais completas para o seu negócio.</p>
+    <section class="panel hidden" id="tab-social">
+      <div class="row">
+        <input id="socUser" class="input" placeholder="@usuario ou handle público" />
+        <input id="socUrl" class="input" placeholder="https://site-ou-perfil.com (opcional)" />
+        <button class="btn btn-primary" onclick="runSocial()">Verificar Perfis & Links</button>
       </div>
-      <!-- Coloque aqui o link do seu portfólio ou WhatsApp da Ilvero Studios -->
-      <a href="https://wa.me/5541998572968" target="_blank" class="btn-scan" style="text-decoration: none;">FALAR COM O ESTÚDIO</a>
+      <pre id="out-social">{ "status": "Ready — Social OSINT Verifier" }</pre>
     </section>
 
-    <footer>
-      <span>© 2026 Ilvero Studios. Todos os direitos reservados.</span>
-      <span>Endpoint Público: <code>/api/metadata</code> & <code>/api/status</code></span>
-    </footer>
+    <section class="panel hidden" id="tab-crypto">
+      <div class="row">
+        <input id="crInput" class="input" value="IlveroWhiteHat_2026" placeholder="Texto / payload" />
+        <input id="crKey" class="input" value="aegis-whitehat-secret" placeholder="Chave secreta" />
+        <button class="btn btn-primary" onclick="runCrypto('suite')">Suite Crypto</button>
+        <button class="btn" onclick="runCrypto('encrypt')">AES-256-GCM</button>
+        <button class="btn" onclick="runCrypto('sign')">Ed25519</button>
+      </div>
+      <pre id="out-crypto">{ "status": "Ready — AES-256-GCM + HKDF + Ed25519" }</pre>
+    </section>
+
+    <section class="panel hidden" id="tab-copilot">
+      <div class="row">
+        <input id="cpPrompt" class="input" placeholder="Dúvida de integração, erro ou tradução..." />
+        <input id="cpError" class="input" placeholder="Log de erro (opcional)" />
+        <select id="cpCodeLang">
+          <option value="js">JavaScript</option>
+          <option value="java">Java</option>
+        </select>
+        <button class="btn btn-primary" onclick="runCopilot()">Consultar IA</button>
+      </div>
+      <pre id="out-copilot">{ "status": "Ready — AI Error, Integration & Translation Copilot" }</pre>
+    </section>
+
+    <section class="panel hidden" id="tab-connect">
+      <div class="row">
+        <input id="connSite" class="input" value="https://exemplo.com.br"
+          placeholder="URL do site a conectar (ex: https://seusite.com.br)" />
+        <button class="btn btn-primary" onclick="generateSiteBridge()">Gerar Conexão Pré-Pronta</button>
+      </div>
+      <pre id="out-connect">{ "status": "Enter target site URL to generate plug-and-play connection snippet" }</pre>
+    </section>
   </div>
 
   <script>
-    async function executarScan() {
-      const url = document.getElementById('urlInput').value.trim();
-      if (!url) return alert('Insira uma URL válida com http:// ou https://');
-
-      const jsonBox = document.getElementById('jsonOutput');
-      const seoBadge = document.getElementById('seoBadge');
-      const latencyBadge = document.getElementById('latencyBadge');
-
-      jsonBox.textContent = '// Rastreando alvo via Ilvero WebPulse Engine...';
-
-      try {
-        const res = await fetch(`/api/metadata?url=${encodeURIComponent(url)}`);
-        const data = await res.json();
-
-        jsonBox.textContent = JSON.stringify(data, null, 2);
-
-        if (data.metadata) {
-          seoBadge.textContent = `SEO SCORE: ${data.seoScore}/100`;
-          latencyBadge.textContent = `${data.latencyMs} ms`;
-          document.getElementById('ogDomain').textContent = new URL(url).hostname;
-          document.getElementById('ogTitle').textContent = data.metadata.title || 'Sem título definido';
-          document.getElementById('ogDesc').textContent = data.metadata.description || 'Nenhuma meta description encontrada.';
-          if (data.metadata.image) {
-            document.getElementById('ogImg').src = data.metadata.image;
-          }
-        }
-      } catch (err) {
-        jsonBox.textContent = JSON.stringify({ error: 'Falha na requisição', details: err.message }, null, 2);
+    const TXT = {
+      pt: {
+        title: 'Security, DNS/TLS, Social OSINT & Site Bridge',
+        sub: 'Auditoria de headers/SPF/DMARC, sondagem de alvos instáveis, verificação pública de redes sociais, criptografia avançada e conexão pré-pronta para seu site.'
+      },
+      en: {
+        title: 'Security, DNS/TLS, Social OSINT & Site Bridge',
+        sub: 'Header/SPF/DMARC audits, unstable target probes, public social verification, advanced cryptography, and plug-and-play site connection.'
+      },
+      es: {
+        title: 'Security, DNS/TLS, Social OSINT y Site Bridge',
+        sub: 'Auditoría de cabeceras/SPF/DMARC, sonda de objetivos inestables, verificación social pública, criptografía avanzada y conexión lista para tu web.'
       }
+    };
+
+    function lang() { return document.getElementById('lang').value; }
+    function applyI18n() {
+      const l = lang();
+      document.getElementById('hTitle').textContent = TXT[l].title;
+      document.getElementById('hSub').textContent = TXT[l].sub;
+    }
+    function setTab(name) {
+      ['probe', 'social', 'crypto', 'copilot', 'connect'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+      });
+    }
+    async function runProbe() {
+      const d = encodeURIComponent(document.getElementById('probeDomain').value);
+      const r = await fetch(`/api/dns-tls-probe?domain=${d}`);
+      document.getElementById('out-probe').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function runSocial() {
+      const u = encodeURIComponent(document.getElementById('socUser').value);
+      const url = encodeURIComponent(document.getElementById('socUrl').value);
+      const r = await fetch(`/api/osint-social?username=${u}&url=${url}`);
+      document.getElementById('out-social').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function runCrypto(action) {
+      const i = encodeURIComponent(document.getElementById('crInput').value);
+      const k = encodeURIComponent(document.getElementById('crKey').value);
+      const r = await fetch(`/api/crypto?action=${action}&input=${i}&key=${k}`);
+      document.getElementById('out-crypto').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function runCopilot() {
+      const p = encodeURIComponent(document.getElementById('cpPrompt').value);
+      const e = encodeURIComponent(document.getElementById('cpError').value);
+      const cl = encodeURIComponent(document.getElementById('cpCodeLang').value);
+      const r = await fetch(`/api/copilot?prompt=${p}&error=${e}&codeLang=${cl}&lang=${lang()}`);
+      document.getElementById('out-copilot').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function generateSiteBridge() {
+      const s = encodeURIComponent(document.getElementById('connSite').value);
+      const r = await fetch(`/api/site-link?site=${s}`);
+      const data = await r.json();
+      document.getElementById('out-connect').textContent = JSON.stringify(data, null, 2);
     }
   </script>
 </body>
+
 </html>
